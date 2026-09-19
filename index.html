@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Belkharroubi Younes | Portfolio</title>
+    <meta
+      name="description"
+      content="Younes Belkharroubi — networking background, product builder. SiraCar, FennecInflow."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <div class="doc">
+      <div class="margin-rule" aria-hidden="true"></div>
+
+      <header class="hero" id="top">
+        <div class="hero-inner section-inner">
+          <h1>Belkharroubi Younes</h1>
+          <p class="tagline">
+            Computer science, networks, and products... I build across all
+            three.
+          </p>
+        </div>
+      </header>
+
+      <main>
+        <section class="section section--paper" id="about">
+          <div class="section-inner">
+            <h2>About</h2>
+            <p>
+              A product builder with a background in computer science and
+              computer networks. Holds a bachelor's degree in Computer Science,
+              with hands-on networking experience spanning CCNA 1 & 2 and FTTH
+              fiber-access networks. That combination shapes how I build
+              software starting from the infrastructure something runs on, then
+              the product on top of it. Creator of SiraCar, a vehicle-history
+              verification platform for Algeria's used-car market, and
+              FennecInflow, a . Currently building SiraCar into a full product.
+            </p>
+          </div>
+        </section>
+
+        <section class="section section--ink" id="siracar">
+          <div class="section-inner">
+            <h2>
+              <img
+                class="logo"
+                src="./public/images/SiraCarlogo.png"
+                alt="SiraCar logo"
+              />
+              <a href="https://siracar.com">SiraCar</a>
+            </h2>
+
+            <div class="siracar">
+              <div class="siracar-inner">
+                <p class="section-kicker">Website</p>
+                <p>
+                  SiraCar is a vehicle-history verification platform for
+                  Algeria's used-car market. The website lets a buyer request a
+                  full report by VIN — accident history, maintenance records,
+                  and odometer verification — released only with the owner's
+                  consent.
+                </p>
+
+                <p class="section-kicker">App</p>
+                <p>
+                  The app is where owners manage their car's record, add a
+                  vehicle, give consent log every maintenance visit, and get
+                  automatic alerts for technical inspections and insurance
+                  renewals. Owners choose when to grant a buyer access to their
+                  report, and the app also hosts a community space to consult on
+                  fair pricing.
+                </p>
+              </div>
+              <div class="connection">
+                <p class="section-kicker">Connection</p>
+                <p>
+                  Algeria's data-protection law (18-07) requires explicit owner
+                  consent before any vehicle or ownership data can be shared.
+                  The app is where that consent is given: an owner registers
+                  their car and controls who can access its report. The website
+                  only displays a report after that consent exists.
+                </p>
+              </div>
+            </div>
+            <div class="preview">
+              <iframe
+                class="siracarPreview"
+                width="780"
+                height="438"
+                src="https://www.youtube.com/embed/Q1II8X2oQII?si=LkxtqrGXiCeBabL0"
+                title="SiraCar Preview"
+                frameborder="0"
+                allow="
+                  accelerometer;
+                  autoplay;
+                  clipboard-write;
+                  encrypted-media;
+                  gyroscope;
+                  picture-in-picture;
+                  web-share;
+                "
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--paper" id="fennecinflow">
+          <div class="section-inner">
+            <h2>
+              <img
+                class="logo"
+                src="./public/images/FennecInflowlogo.png"
+                alt="FennecInflow logo"
+              />
+              <a href="https://fennecinflow.com">FennecInflow</a>
+            </h2>
+            <p class="section-kicker">Website</p>
+            <p>
+              FennecInflow is an investment marketplace and legal-advisory
+              platform connecting investors with vetted projects across Algeria
+              and cross-border. It pairs project-investor matching with company
+              setup and investment mandate services.
+            </p>
+            <div class="fennecInflowImages">
+              <img
+                class="fennecInflow"
+                src="./public/images/home.png"
+                alt="Home screen of FennecInflow.com"
+              />
+              <img
+                class="fennecInflow"
+                src="./public/images/services.png"
+                alt="List of services that FennecInflow provides"
+              />
+              <img
+                class="fennecInflow"
+                src="./public/images/dashboard.png"
+                alt="User dashboard in FennecInflow website"
+              />
+              <img
+                class="fennecInflow"
+                src="./public/images/testimony.png"
+                alt="User testimony of FennecInflow's great and fast service delivery"
+              />
+            </div>
+            <div id="fennecLightbox" class="lightbox-modal">
+              <span class="lightbox-close">&times;</span>
+
+              <!-- Left/Right navigation buttons for scrolling -->
+              <button class="lightbox-btn prev-btn">&#10094;</button>
+              <img class="lightbox-content" id="lightboxImg" />
+              <button class="lightbox-btn next-btn">&#10095;</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="section section--ink" id="contact">
+        <div class="section-inner">
+          <h2>Get in touch</h2>
+          <p>
+            <!-- ================================================================== -->
+          </p>
+          <div class="link-row">
+            <a href="mailto:younes@siracar.com"
+              ><i class="fa-solid fa-envelope icon"></i> younes@siracar.com</a
+            >
+            <a href="https://www.linkedin.com/in/younes-belkharroubi-b8b982422/"
+              ><i class="fa-brands fa-linkedin icon"></i> LinkedIn</a
+            >
+            <a href="https://github.com/Belkharroubi-Younes">
+              <i class="fa-brands fa-github icon"></i> GitHub</a
+            >
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

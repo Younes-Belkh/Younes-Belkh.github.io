@@ -1,0 +1,350 @@
+/* ---------------------------------------------
+   Tokens
+--------------------------------------------- */
+:root {
+  --ink: #0d1321;
+  --ink-line: #29344a;
+  --ink-text: #eef0f4;
+  --ink-muted: #9aa3b8;
+
+  --paper: #efebe0;
+  --paper-line: #c9c2ae;
+  --paper-text: #14181f;
+  --paper-muted: #6b6558;
+
+  --accent: #3c8c82;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --content-max: 62ch;
+  --gutter: clamp(24px, 6vw, 96px);
+  --rule-x: clamp(16px, 4vw, 48px);
+}
+
+/* ---------------------------------------------
+   Reset / base
+--------------------------------------------- */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--paper-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2 {
+  font-family: var(--font-display);
+  margin: 0 0 0.5em;
+  line-height: 1.05;
+  text-decoration: none;
+}
+
+p { margin: 0 0 1em; }
+p:last-child { margin-bottom: 0; }
+
+a {
+  color: inherit;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+a:hover { color: var(--accent); }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------
+   Layout
+--------------------------------------------- */
+.doc {
+  position: relative;
+}
+
+.margin-rule {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--rule-x);
+  width: 1px;
+  background: var(--paper-line);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.9s ease;
+}
+
+.section {
+  position: relative;
+  padding: clamp(64px, 12vw, 128px) var(--gutter) clamp(64px, 12vw, 128px) calc(var(--rule-x) + 40px);
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--rule-x) - 12px);
+  top: clamp(64px, 12vw, 128px);
+  width: 24px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.section--paper {
+  background: var(--paper);
+  color: var(--paper-text);
+}
+
+.section--ink {
+  background: var(--ink);
+  color: var(--ink-text);
+}
+
+.section--ink .margin-rule,
+.section--ink ~ .margin-rule { background: var(--ink-line); }
+
+.section-inner,
+.hero-inner {
+  max-width: var(--content-max);
+}
+
+/* ---------------------------------------------
+   Hero
+--------------------------------------------- */
+.hero {
+  background: var(--ink);
+  color: var(--ink-text);
+  padding: clamp(96px, 18vw, 176px) var(--gutter) clamp(80px, 14vw, 128px) calc(var(--rule-x) + 40px);
+  position: relative;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.tagline {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  color: var(--ink-muted);
+  max-width: 34ch;
+}
+
+.hero-inner {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+body.is-ready .hero-inner { opacity: 1; transform: none; }
+body.is-ready .margin-rule { transform: scaleY(1); }
+
+body.no-motion .hero-inner,
+body.no-motion .margin-rule { transition: none; }
+
+/* ---------------------------------------------
+   Sections
+--------------------------------------------- */
+.section h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 500;
+}
+
+.section p {
+  line-height: 1.65;
+  font-size: 1.05rem;
+}
+
+.section--paper p { color: var(--paper-muted); }
+.section--ink p { color: var(--ink-muted); }
+
+.section-kicker {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--accent) !important;
+  margin-bottom: 0.75em;
+}
+
+[data-placeholder="true"] {
+  border-left: 2px dashed var(--paper-line);
+  padding-left: 1em;
+  font-style: italic;
+}
+
+/* ---------------------------------------------
+   Links row
+--------------------------------------------- */
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5em;
+  margin-top: 1.75em;
+  font-size: 0.98rem;
+}
+
+.fine-print {
+  margin-top: 3em;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+/* ---------------------------------------------
+   Motion preferences
+--------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-inner,
+  .margin-rule {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ---------------------------------------------
+   Small screens
+--------------------------------------------- */
+@media (max-width: 560px) {
+  :root {
+    --rule-x: 16px;
+  }
+  .section,
+  .hero {
+    padding-left: calc(var(--rule-x) + 24px);
+  }
+}
+
+
+
+/* siracar */
+.logo{
+  inline-size: 50px;
+  vertical-align: middle;
+}
+
+.siracar{
+  align-items: center;
+  display: flex;
+}
+
+.siracar-inner{
+  padding-inline-end: 20px;
+  border-inline-end: solid 1px #efebe0;
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.connection{
+  padding-inline-start: 20px;
+  flex: 1;
+  min-inline-size: 0;
+}
+
+#siracar .section-inner {
+  max-inline-size: min(1300px, 92vw);
+  inline-size: 100%;
+}
+
+.preview{
+  display: flex;
+  padding-block-start: 30px;
+  justify-content: center;
+}
+
+.icon{
+  inline-size: 20px;
+  block-size: 20px;
+  vertical-align: middle;
+}
+
+.fennecInflowImages{
+  display: flex; 
+  /* justify-content: center; */
+  gap: 20px;
+  flex-wrap: wrap;
+  inline-size: 100vw;
+
+}
+
+.fennecInflow{
+  max-inline-size: 500px;
+  aspect-ratio: 16/9;
+  cursor: pointer;
+  transition: opacity 0.2 ease;
+}
+
+.fennecInflow:hover {
+  opacity: 0.9;
+}
+
+.lightbox-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  justify-content: center;
+  align-items: center;
+  /* Allow scrolling/panning if the zoomed image spills out of view */
+  overflow: auto; 
+}
+
+/* The actual preview image styling */
+.lightbox-content {
+  max-width: 85%;
+  max-height: 85%;
+  object-fit: contain;
+  border-radius: 4px;
+  /* Add smooth transition transition when switching zoom states */
+  transition: transform 0.25s ease, max-width 0.25s ease, max-height 0.25s ease;
+  cursor: zoom-in; /* Let the user know they can click to expand */
+}
+
+.lightbox-content.zoomed {
+  transform: scale(1.5); /* Scale up by 150% (adjust this value as needed) */
+  max-width: 95%;        /* Allow it to consume more boundary real estate */
+  max-height: 95%;
+  cursor: zoom-out;      /* Prompt them that clicking again shrinks it */
+}
+
+/* Close button positioning */
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Next & Previous Navigation buttons layout */
+.lightbox-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: none;
+  font-size: 30px;
+  padding: 16px;
+  cursor: pointer;
+  border-radius: 5px;
+  user-select: none;
+  transition: background 0.2s;
+}
+.lightbox-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+.prev-btn { left: 40px; }
+.next-btn { right: 40px; }

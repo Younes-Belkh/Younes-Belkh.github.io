@@ -27,7 +27,10 @@
 --------------------------------------------- */
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
 
 body {
   margin: 0;
@@ -35,6 +38,8 @@ body {
   background: var(--paper);
   color: var(--paper-text);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 h1, h2 {
@@ -67,6 +72,7 @@ button:focus-visible {
 --------------------------------------------- */
 .doc {
   position: relative;
+  overflow-x: hidden;
 }
 
 .margin-rule {
@@ -128,6 +134,7 @@ button:focus-visible {
   font-size: clamp(2.5rem, 6vw, 4.5rem);
   font-weight: 600;
   letter-spacing: -0.01em;
+  overflow-wrap: break-word;
 }
 
 .tagline {
@@ -184,9 +191,13 @@ body.no-motion .margin-rule { transition: none; }
 .link-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5em;
+  gap: 1.25em 1.5em;
   margin-top: 1.75em;
   font-size: 0.98rem;
+}
+
+.link-row a {
+  word-break: break-word;
 }
 
 .fine-print {
@@ -209,81 +220,89 @@ body.no-motion .margin-rule { transition: none; }
 }
 
 /* ---------------------------------------------
-   Small screens
+   Siracar Section & Content
 --------------------------------------------- */
-@media (max-width: 560px) {
-  :root {
-    --rule-x: 16px;
-  }
-  .section,
-  .hero {
-    padding-left: calc(var(--rule-x) + 24px);
-  }
-}
-
-
-
-/* siracar */
-.logo{
-  inline-size: 50px;
+.logo {
+  max-inline-size: 50px;
+  max-height: 50px;
   vertical-align: middle;
 }
 
-.siracar{
-  align-items: center;
+.siracar {
+  align-items: stretch;
   display: flex;
 }
 
-.siracar-inner{
-  padding-inline-end: 20px;
-  border-inline-end: solid 1px #efebe0;
+.siracar-inner {
+  padding-inline-end: 24px;
+  border-inline-end: solid 1px var(--ink-line);
   flex: 1;
   min-inline-size: 0;
 }
 
-.connection{
-  padding-inline-start: 20px;
+.connection {
+  padding-inline-start: 24px;
   flex: 1;
   min-inline-size: 0;
 }
 
 #siracar .section-inner {
-  max-inline-size: min(1300px, 92vw);
-  inline-size: 100%;
+  max-width: 1300px;
+  width: 100%;
 }
 
-.preview{
+.preview {
   display: flex;
   padding-block-start: 30px;
   justify-content: center;
+  width: 100%;
 }
 
-.icon{
+.siracarPreview {
+  width: 100%;
+  max-width: 780px;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+  border-radius: 8px;
+}
+
+.icon {
   inline-size: 20px;
   block-size: 20px;
   vertical-align: middle;
 }
 
-.fennecInflowImages{
+/* ---------------------------------------------
+   FennecInflow Images Grid
+--------------------------------------------- */
+.fennecInflowImages {
   display: flex; 
-  /* justify-content: center; */
   gap: 20px;
   flex-wrap: wrap;
-  inline-size: 100vw;
-
+  width: 100%;
+  max-width: 100%;
+  margin-top: 1.5rem;
 }
 
-.fennecInflow{
-  max-inline-size: 500px;
-  aspect-ratio: 16/9;
+.fennecInflow {
+  flex: 1 1 280px;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
   cursor: pointer;
-  transition: opacity 0.2 ease;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .fennecInflow:hover {
   opacity: 0.9;
 }
 
+/* ---------------------------------------------
+   Lightbox Modal
+--------------------------------------------- */
 .lightbox-modal {
   display: none;
   position: fixed;
@@ -295,29 +314,25 @@ body.no-motion .margin-rule { transition: none; }
   background-color: rgba(0, 0, 0, 0.9);
   justify-content: center;
   align-items: center;
-  /* Allow scrolling/panning if the zoomed image spills out of view */
   overflow: auto; 
 }
 
-/* The actual preview image styling */
 .lightbox-content {
   max-width: 85%;
   max-height: 85%;
   object-fit: contain;
   border-radius: 4px;
-  /* Add smooth transition transition when switching zoom states */
   transition: transform 0.25s ease, max-width 0.25s ease, max-height 0.25s ease;
-  cursor: zoom-in; /* Let the user know they can click to expand */
+  cursor: zoom-in;
 }
 
 .lightbox-content.zoomed {
-  transform: scale(1.5); /* Scale up by 150% (adjust this value as needed) */
-  max-width: 95%;        /* Allow it to consume more boundary real estate */
+  transform: scale(1.5);
+  max-width: 95%;
   max-height: 95%;
-  cursor: zoom-out;      /* Prompt them that clicking again shrinks it */
+  cursor: zoom-out;
 }
 
-/* Close button positioning */
 .lightbox-close {
   position: absolute;
   top: 20px;
@@ -328,7 +343,6 @@ body.no-motion .margin-rule { transition: none; }
   cursor: pointer;
 }
 
-/* Next & Previous Navigation buttons layout */
 .lightbox-btn {
   position: absolute;
   top: 50%;
@@ -343,8 +357,80 @@ body.no-motion .margin-rule { transition: none; }
   user-select: none;
   transition: background 0.2s;
 }
+
 .lightbox-btn:hover {
   background: rgba(255, 255, 255, 0.3);
 }
+
 .prev-btn { left: 40px; }
 .next-btn { right: 40px; }
+
+/* ---------------------------------------------
+   Responsive Breakpoints (Mobile & Tablet)
+--------------------------------------------- */
+@media (max-width: 768px) {
+  .siracar {
+    flex-direction: column;
+  }
+
+  .siracar-inner {
+    padding-inline-end: 0;
+    padding-block-end: 24px;
+    border-inline-end: none;
+    border-block-end: solid 1px var(--ink-line);
+  }
+
+  .connection {
+    padding-inline-start: 0;
+    padding-block-start: 24px;
+  }
+
+  .fennecInflow {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --rule-x: 14px;
+    --gutter: 20px;
+  }
+
+  .section,
+  .hero {
+    padding-left: calc(var(--rule-x) + 20px);
+    padding-right: var(--gutter);
+  }
+
+  .section::before {
+    left: calc(var(--rule-x) - 10px);
+    width: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 8vw, 3.5rem);
+  }
+
+  .link-row {
+    gap: 1em;
+  }
+
+  .lightbox-content {
+    max-width: 92%;
+    max-height: 75vh;
+  }
+
+  .lightbox-close {
+    top: 12px;
+    right: 16px;
+    font-size: 32px;
+  }
+
+  .lightbox-btn {
+    padding: 10px 14px;
+    font-size: 22px;
+  }
+
+  .prev-btn { left: 10px; }
+  .next-btn { right: 10px; }
+}
